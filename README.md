@@ -190,3 +190,87 @@ This protects the original implementation of the method from being changed by ch
 The assignment instructions describe `getSummary()` as final in Product but also require FoodItem and SmartPhone to override it. These two requirements conflict because PHP does not permit overriding a final method.
 
 To satisfy the required subclass summaries, this implementation keeps `getSummary()` overridable while `getSku()` and `getPrice()` remain final. This is the deliberate resolution of that conflict.
+
+
+
+## QUESTION 3: POLYMORPHISM
+
+### Objective
+
+To demonstrate polymorphism in PHP using interfaces, enums, and different payment classes that implement the same interface.
+
+### Files Created
+
+The following files are contained in the `q3-polymorphism` folder:
+
+- `Network.php` – Defines the mobile money network enum.
+- `PaymentMethod.php` – Defines the payment interface.
+- `MobileMoney.php` – Implements mobile money payments with a 1% fee.
+- `CardPayment.php` – Implements card payments with a 2.5% fee.
+- `CashPayment.php` – Implements cash payments with no fee.
+- `BankTransfer.php` – Implements bank transfers with a fixed GHS 3.50 fee.
+- `index.php` – Tests all payment methods using the common checkout function.
+
+### How to Run
+
+Open PowerShell in the project root and execute:
+
+```powershell
+cd q3-polymorphism
+php index.php
+```
+
+### Program Output
+
+```text
+========================================
+       PAYMENT POLYMORPHISM SYSTEM
+========================================
+
+PAYMENT TESTING
+---------------
+Payment Method: MTN Mobile Money | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
+Payment Method: Card ending in 3456 | Amount: GHS 200.00 | Fee: GHS 5.00 | Total: GHS 205.00
+Payment Method: Cash | Amount: GHS 200.00 | Fee: GHS 0.00 | Total: GHS 200.00
+Payment Method: Ghana Commercial Bank Bank Transfer | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: GHS 203.50
+
+TOTAL TRANSACTION FEES
+----------------------
+Total fees: GHS 10.50
+
+INVALID MOBILE MONEY TEST
+-------------------------
+Invalid number rejected: Mobile money number must contain exactly 10 digits and start with 0.
+
+========================================
+           END OF TESTING
+========================================
+```
+
+### Answers to the README Questions
+
+**1. How does polymorphism work in this program?**
+
+Polymorphism allows different classes to be treated through the same interface.
+
+MobileMoney, CardPayment, CashPayment, and BankTransfer all implement the PaymentMethod interface. Each class provides its own implementation of getName() and getFee().
+
+The checkout() function accepts a PaymentMethod object. It does not need to know the specific payment class being used. It simply calls the methods defined by the interface.
+
+**2. How would you add a GiftVoucher payment method without changing checkout()?**
+
+I would create a new GiftVoucher class that implements the PaymentMethod interface.
+
+The class would implement getName() and getFee() according to the gift voucher rules.
+
+The existing checkout() function would remain unchanged because GiftVoucher would satisfy the same interface contract as the other payment classes.
+
+### Implementation Summary
+
+- The Network enum restricts mobile money networks to MTN, Telecel, and AirtelTigo.
+- The PaymentMethod interface establishes a common contract.
+- Each payment class implements its own transaction fee calculation.
+- The checkout() function uses the interface rather than checking individual payment types.
+- An invalid mobile money number is rejected using InvalidArgumentException.
+
+This demonstrates polymorphism because different payment objects respond differently to the same method calls through a common interface.
